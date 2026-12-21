@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of the Dune Imperium</title>
+<meta name="claude:search" content="An illustrated atlas of Frank Herbert's Dune universe. It maps the balance of power, an interactive web of character relationships, the Great Houses and schools, religions, peoples and creatures, planets, the spice cycle, the prequel-era war against the thinking machines and a timeline. Cards tilt in 3D and planets turn. Dark desert-night look with amber and blue accents. A lore guide, infographic and relationship map for the Dune novels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a field atlas. Full-width plates (diagrams) alternate with dense card grids; mono labels act as map legends. Single committed night-desert theme. */
+:root{
+  color-scheme: dark;
+  --night:#17110f;      /* ground */
+  --dusk:#221915;       /* raised panels */
+  --ridge:#3a2a21;      /* hairlines */
+  --sand:#eadbc3;       /* main text */
+  --dust:#a8957f;       /* secondary text */
+  --spice:#e8953a;      /* accent: melange */
+  --ibad:#5fa8e6;       /* accent: the eyes of Ibad */
+  /* faction hues */
+  --f-atreides:#6fbf8b; --f-harkonnen:#e0604c; --f-corrino:#e3c35a; --f-fremen:#5fa8e6;
+  --f-bg:#b48be0; --f-other:#4fc0b5;
+  /* relationship hues */
+  --r-blood:#eadbc3; --r-bond:#f08fb0; --r-service:#8fa3b8; --r-enmity:#ef5a45; --r-plot:#b48be0;
+  --display:"Marcellus", "Palatino Linotype", Georgia, serif;
+  --body:"Albert Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--sand);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--spice)}
+:focus-visible{outline:2px solid var(--ibad);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+p{margin:0}
+.lede{max-width:65ch;color:var(--dust);font-size:17px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ridge)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;padding:56px 0 150px;display:grid;gap:18px}
+.hero h1{font-size:clamp(40px,7.2vw,92px);line-height:.98;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--spice)}
+.hero .lede{color:var(--sand);opacity:.86}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px}
+.facts div{display:grid;gap:2px}
+.facts b{font-family:var(--display);font-weight:400;font-size:22px;font-variant-numeric:tabular-nums}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ridge)}
+nav.toc .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav.toc a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dust);text-decoration:none}
+nav.toc a:hover{color:var(--spice)}
+
+section{padding:72px 0 8px}
+.head{display:grid;gap:10px;margin-bottom:28px}
+.head h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08}
+.num{color:var(--spice)}
+
+.plate{background:linear-gradient(180deg,var(--dusk),color-mix(in srgb,var(--dusk) 60%,var(--night)));border:1px solid var(--ridge);border-radius:14px;padding:18px}
+figure{margin:0}
+figcaption{color:var(--dust);font-size:14px;margin-top:12px;max-width:80ch}
+.scroll{overflow-x:auto}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--sand)}
+svg .mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+svg .halo{paint-order:stroke;stroke:var(--dusk);stroke-width:5px;stroke-linejoin:round}
+
+/* web */
+.web{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:500 13px var(--body);color:var(--sand);background:transparent;border:1px solid var(--ridge);border-radius:999px;padding:6px 12px 6px 10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chip i{width:18px;height:0;border-top:3px solid var(--c);display:inline-block}
+.chip[aria-pressed="false"]{opacity:.4;text-decoration:line-through}
+.chip:hover{border-color:var(--dust)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--dust)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+#graph .node{cursor:pointer;transition:opacity .2s}
+#graph .node circle:not(.gl){stroke:var(--c);stroke-width:2.5;fill:color-mix(in srgb,var(--c) 22%,var(--dusk))}
+#graph .node.sel circle:not(.gl){fill:var(--c);stroke:var(--sand)}
+#graph .node text{font-size:12.5px;text-anchor:middle}
+#graph .node.dim{opacity:.22}
+#graph .edge{fill:none;stroke-width:1.6;opacity:.55;transition:opacity .2s}
+#graph .edge.dim{opacity:.06}
+#graph .edge.hot{opacity:1;stroke-width:2.6}
+#graph .edge.off{display:none}
+.panel{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:12px 36px;align-items:start}
+.panel>div{display:grid;gap:10px;align-content:start}
+.panel h3{font-size:26px;line-height:1.1}
+.panel .who{font-size:14.5px;color:var(--dust)}
+.rels{list-style:none;margin:0;padding:0;display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.rels li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:14px;align-items:baseline}
+.rels li i{height:0;border-top:3px solid var(--c);transform:translateY(-3px)}
+.rels button{font:600 14px var(--body);color:var(--sand);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ridge);text-underline-offset:3px}
+.rels button:hover{text-decoration-color:var(--spice)}
+.rels small{color:var(--dust);font-size:13.5px}
+
+.ties{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px 32px;align-items:start}
+.tg{display:grid;gap:10px;align-content:start}
+.tg h4{margin:0;font:400 19px var(--display);display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--ridge)}
+.tg h4 i{width:22px;height:0;border-top:3px solid var(--c)}
+.tg h4 small{font:400 11px var(--mono);color:var(--dust);margin-left:auto}
+.tg ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tg li{font-size:13.5px;line-height:1.4;padding:5px 8px;border-radius:6px;border-left:2px solid transparent;color:var(--dust)}
+.tg li.on{background:color-mix(in srgb,var(--c) 13%,transparent);border-left-color:var(--c)}
+.tg button{font:600 13.5px var(--body);color:var(--sand);background:none;border:0;padding:0;cursor:pointer}
+.tg button:hover{text-decoration:underline;text-decoration-color:var(--spice);text-underline-offset:3px}
+.tg.off{display:none}
+/* cards */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{border:1px solid var(--ridge);border-radius:12px;padding:16px 16px 18px;background:var(--dusk);display:grid;gap:8px;align-content:start;border-top:3px solid var(--c,var(--ridge))}
+.card h3{font-size:21px}
+.card p{font-size:14.5px;color:var(--dust)}
+.card dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.card dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dust);padding-top:3px}
+.card dd{margin:0}
+.tag{justify-self:start;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:999px;padding:2px 9px}
+.houses{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.houses .card{padding:20px}
+.houses h3{font-size:28px;color:var(--c)}
+.sub{margin:36px 0 14px;font-size:22px}
+
+/* matrix */
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--ridge);text-align:center}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dust);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:var(--display);font-size:17px;white-space:nowrap}
+.pip{display:inline-block;border-radius:50%;background:var(--spice);vertical-align:middle}
+.p0{width:5px;height:5px;background:var(--ridge)}.p1{width:9px;height:9px;opacity:.55}.p2{width:15px;height:15px;opacity:.8}.p3{width:22px;height:22px;box-shadow:0 0 14px color-mix(in srgb,var(--spice) 60%,transparent)}
+
+/* planets */
+.planets{display:grid;gap:22px 14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.planet{display:grid;gap:8px;justify-items:start}
+.orb{border-radius:50%}
+.planet h3{font-size:20px}
+.planet p{font-size:13.5px;color:var(--dust)}
+
+/* timeline */
+.time{list-style:none;margin:0;padding:0;border-left:1px solid var(--ridge);display:grid;gap:22px}
+.time li{position:relative;padding-left:26px;display:grid;grid-template-columns:150px 1fr;gap:6px 20px}
+.time li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--night);border:2px solid var(--spice)}
+.time .yr{font-family:var(--mono);font-size:13px;color:var(--spice);font-variant-numeric:tabular-nums;padding-top:3px}
+.time h3{font-size:19px}
+.time p{font-size:14.5px;color:var(--dust);max-width:68ch}
+.time .bk{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ibad)}
+blockquote{margin:0;padding:22px 26px;border-left:3px solid var(--spice);background:var(--dusk);border-radius:0 12px 12px 0;font-family:var(--display);font-size:clamp(19px,2.2vw,26px);line-height:1.3;max-width:900px}
+blockquote cite{display:block;margin-top:10px;font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dust)}
+footer{margin-top:80px;padding:28px 0 60px;border-top:1px solid var(--ridge);color:var(--dust);font-size:13.5px}
+footer p{max-width:80ch}
+@media (max-width:760px){.panel{grid-template-columns:1fr}}
+@media (max-width:560px){.time li{grid-template-columns:1fr}.hero-in{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- depth ---------- */
+.hero h1{text-shadow:0 1px 0 #cdbb9f,0 2px 0 #b3a186,0 3px 0 #96866e,0 4px 0 #776a57,0 5px 0 #584e40,0 18px 28px rgba(0,0,0,.65)}
+.hero h1 em{text-shadow:0 1px 0 #c97f2e,0 2px 0 #aa6a25,0 3px 0 #8b561d,0 4px 0 #6c4216,0 5px 0 #4d2f0f,0 18px 28px rgba(0,0,0,.65)}
+.hero-in{will-change:transform}
+.plate{box-shadow:inset 0 1px 0 rgba(255,236,204,.09),inset 0 -1px 0 rgba(0,0,0,.5),0 7px 0 -1px #0f0b09,0 34px 50px -24px rgba(0,0,0,.9)}
+.grid,.planets,.steps{perspective:1400px}
+.card{background:linear-gradient(155deg,color-mix(in srgb,var(--c,var(--ridge)) 9%,#2b201a),var(--dusk) 55%,#1b1411);transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .25s;
+  box-shadow:inset 0 1px 0 rgba(255,236,204,.1),0 6px 0 -1px #0f0b09,0 26px 34px -18px rgba(0,0,0,.9)}
+.card>*{transform:translateZ(22px)}
+.card.lift{transition:transform .06s linear;box-shadow:inset 0 1px 0 rgba(255,236,204,.14),0 6px 0 -1px #0f0b09,0 44px 50px -20px rgba(0,0,0,.95),0 0 40px -18px var(--c,transparent)}
+#tripod circle:not(.gl),#cycle circle:not(.gl),#graph .node circle:not(.gl){filter:drop-shadow(0 7px 6px rgba(0,0,0,.6))}
+#faithflow rect{filter:drop-shadow(0 6px 0 #0f0b09) drop-shadow(0 12px 10px rgba(0,0,0,.6))}
+.pip{background:radial-gradient(circle at 32% 28%,#ffd9a3,var(--spice) 45%,#7a4312)}
+.p0{background:var(--ridge)}
+.time li::before{background:radial-gradient(circle at 32% 28%,#ffd9a3,var(--spice) 50%,#7a4312);border:0;width:13px;height:13px;left:-7px;box-shadow:0 4px 8px rgba(0,0,0,.7)}
+.time .pq{color:var(--f-bg)}
+blockquote{box-shadow:inset 0 1px 0 rgba(255,236,204,.09),0 7px 0 -1px #0f0b09,0 30px 40px -22px rgba(0,0,0,.9)}
+/* planets as lit, turning spheres */
+.planet{gap:14px}
+.orbwrap{position:relative;width:118px;height:132px;transition:transform .35s}
+.planet:hover .orbwrap{transform:translateY(-6px) scale(1.06)}
+.orbwrap::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(2px)}
+.orb{position:relative;width:118px;height:118px;overflow:hidden;background:var(--b);box-shadow:0 0 38px -8px var(--a)}
+.orb::before{content:"";position:absolute;inset:-4% -200%;background:
+  radial-gradient(ellipse 18% 9% at 22% 30%,var(--a),transparent 70%),
+  radial-gradient(ellipse 14% 12% at 41% 62%,var(--a),transparent 70%),
+  radial-gradient(ellipse 22% 7% at 63% 42%,var(--a),transparent 70%),
+  radial-gradient(ellipse 12% 10% at 80% 70%,var(--a),transparent 70%),
+  radial-gradient(ellipse 16% 6% at 92% 24%,var(--a),transparent 70%),
+  repeating-linear-gradient(8deg,transparent 0 9px,color-mix(in srgb,var(--a) 28%,transparent) 9px 12px,transparent 12px 23px);
+  background-size:25% 100%;animation:spin var(--t,48s) linear infinite}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 32%),radial-gradient(circle at 34% 32%,transparent 42%,rgba(8,5,4,.55) 70%,rgba(4,2,2,.96) 100%);box-shadow:inset 0 0 12px 1px color-mix(in srgb,var(--a) 55%,transparent)}
+@keyframes spin{to{transform:translateX(25%)}}
+/* prequel section */
+.versus{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.versus .card h3{font-size:24px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px 14px}
+.steps li{position:relative;border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start;background:linear-gradient(160deg,#33241b,var(--dusk) 60%);border:1px solid var(--ridge);
+  transform:rotateX(9deg);transform-origin:50% 100%;box-shadow:inset 0 1px 0 rgba(255,236,204,.12),0 calc(6px + var(--i)*3px) 0 -1px #0f0b09,0 34px 34px -18px rgba(0,0,0,.9);margin-top:calc((5 - var(--i))*7px)}
+.steps b{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--spice);letter-spacing:.1em}
+.steps h4{margin:0;font:400 19px var(--display)}
+.steps p{font-size:13.5px;color:var(--dust)}
+.steps li:last-child{border-color:var(--spice);background:linear-gradient(160deg,color-mix(in srgb,var(--spice) 28%,#33241b),var(--dusk) 70%)}
+.origins td:nth-child(2),.origins td:nth-child(3){text-align:left;color:var(--dust);font-size:14px}
+.origins td:nth-child(2){color:var(--sand)}
+.origins th{text-align:left}
+@media (prefers-reduced-motion:reduce){.orb::before{animation:none}.card,.steps li{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="label">Imperium of the Known Universe · as of 10,191 A.G.</span>
+    <h1>Atlas of the<br><em>Dune</em> Imperium</h1>
+    <p class="lede">Who rules, who serves, who prays to what, and who is plotting against whom. A map of the powers, bloodlines, faiths and peoples of Frank Herbert's Dune novels, drawn around the one substance all of them need.</p>
+    <div class="facts">
+      <div><b>1 planet</b><span class="label">source of all spice</span></div>
+      <div><b>3 powers</b><span class="label">hold the throne in balance</span></div>
+      <div><b>10,000 years</b><span class="label">without thinking machines</span></div>
+      <div><b>90 generations</b><span class="label">of Bene Gesserit breeding</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#power">Power</a><a href="#people">Relationships</a><a href="#factions">Factions</a><a href="#levers">Levers</a><a href="#faith">Religions</a><a href="#peoples">Peoples</a><a href="#worlds">Worlds</a><a href="#spice">Spice</a><a href="#machines">Machine age</a><a href="#time">Timeline</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="power">
+  <div class="head">
+    <span class="label"><span class="num">01</span> · The balance of power</span>
+    <h2>A three-legged throne, standing on spice</h2>
+    <p class="lede">No one can rule alone. The Emperor has the best soldiers, the Great Houses together can match him, and neither can move a single ship without the Guild. Melange keeps all three alive, and it comes from one desert.</p>
+  </div>
+  <figure class="plate">
+    <div class="scroll"><svg id="tripod" viewBox="0 0 960 560" role="img" aria-label="The Emperor, the Landsraad and the Spacing Guild check one another, and all three depend on spice from Arrakis, where the Fremen live." style="min-width:720px"></svg></div>
+    <figcaption>Solid lines are the formal balance. Amber lines show who needs melange and why. Dashed lines are the quiet influence of the Bene Gesserit and the Fremen, the two powers the others underestimate.</figcaption>
+  </figure>
+</section>
+
+<section id="people">
+  <div class="head">
+    <span class="label"><span class="num">02</span> · Relationships</span>
+    <h2>Blood, vows, feuds and plots</h2>
+    <p class="lede">Select anyone to see their ties. Circle color shows their allegiance and line color shows the kind of tie. Use the buttons to hide a kind of tie.</p>
+  </div>
+  <div class="web">
+    <div class="plate">
+      <div class="chips" id="chips"></div>
+      <div class="scroll"><svg id="graph" viewBox="0 0 1200 760" role="group" aria-label="Relationship web of the main characters" style="min-width:860px"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="plate panel" id="panel" aria-live="polite"></aside>
+    <div class="plate">
+      <h3 class="sub" style="margin:2px 0 4px">Every tie, written out</h3>
+      <p class="who" style="color:var(--dust);font-size:14.5px;margin-bottom:16px">All 48 relationships in the web, grouped by kind. Each line reads left to right. Select a name to find that person in the web; their lines light up here.</p>
+      <div class="ties" id="ties"></div>
+    </div>
+  </div>
+</section>
+
+<section id="factions">
+  <div class="head">
+    <span class="label"><span class="num">03</span> · Factions</span>
+    <h2>Three Houses and the schools behind them</h2>
+    <p class="lede">The Great Houses hold planets as fiefs. The schools and guilds hold something harder to take away: a skill nobody else has.</p>
+  </div>
+  <div class="grid houses" id="houses"></div>
+  <h3 class="sub">Schools, guilds and hidden powers</h3>
+  <div class="grid" id="schools"></div>
+</section>
+
+<section id="levers">
+  <div class="head">
+    <span class="label"><span class="num">04</span> · Levers of power</span>
+    <h2>Who holds what</h2>
+    <p class="lede">A reading of each faction's grip on the seven things that matter, at the moment House Atreides lands on Arrakis. Bigger dot, firmer grip.</p>
+  </div>
+  <div class="plate scroll"><table id="matrix"></table></div>
+</section>
+
+<section id="faith">
+  <div class="head">
+    <span class="label"><span class="num">05</span> · Religions</span>
+    <h2>Faith as inheritance, and faith as a tool</h2>
+    <p class="lede">Some beliefs in Dune grew over millennia of exile. Others were planted on purpose. Paul's rise happens where the two meet.</p>
+  </div>
+  <figure class="plate">
+    <div class="scroll"><svg id="faithflow" viewBox="0 0 1120 370" role="img" aria-label="How the faiths descend: the Butlerian Jihad leads to the Orange Catholic Bible; Zensunni wanderers become the Fremen, whose faith the Bene Gesserit seeded with a messiah legend that Paul fulfils, leading to his priesthood and then the worship of the God Emperor." style="min-width:760px"></svg></div>
+    <figcaption>The Fremen faith has two parents: their own Zensunni past and a legend the Bene Gesserit planted centuries earlier. Paul and Jessica step into that legend to survive, and it grows beyond their control.</figcaption>
+  </figure>
+  <div class="grid" id="faiths" style="margin-top:14px"></div>
+</section>
+
+<section id="peoples">
+  <div class="head">
+    <span class="label"><span class="num">06</span> · Peoples and creatures</span>
+    <h2>No aliens. Only humans, pushed in different directions</h2>
+    <p class="lede">With thinking machines forbidden, humanity turned itself into the machines it needed. Each people below is tagged by how it was made.</p>
+  </div>
+  <div class="legend" id="madeLegend" style="margin:0 0 14px"></div>
+  <div class="grid" id="races"></div>
+</section>
+
+<section id="worlds">
+  <div class="head">
+    <span class="label"><span class="num">07</span> · Worlds</span>
+    <h2>Planets that shape their people</h2>
+  </div>
+  <div class="planets" id="planets"></div>
+</section>
+
+<section id="spice">
+  <div class="head">
+    <span class="label"><span class="num">08</span> · The spice cycle</span>
+    <h2>The worm is the spice, and the spice is the worm</h2>
+    <p class="lede">Melange cannot be synthesized. It exists only as one stage in the life of the sandworm, which is why destroying the worms would end space travel.</p>
+  </div>
+  <figure class="plate">
+    <div class="scroll"><svg id="cycle" viewBox="0 0 1000 520" role="img" aria-label="The life cycle of the sandworm produces melange: sandtrout trap water, a pre-spice mass ferments, a spice blow throws it to the surface, sun and air turn it into melange, and surviving sandtrout grow into sandworms." style="min-width:760px"></svg></div>
+    <figcaption>Right of the loop: what melange does for each user. Water closes the loop at both ends. Sandtrout lock it away, and it is poison to the grown worm.</figcaption>
+  </figure>
+</section>
+
+<section id="machines">
+  <div class="head">
+    <span class="label"><span class="num">09</span> · The machine age · from the prequel novels</span>
+    <h2>Before the Imperium: the war that made everything else</h2>
+    <p class="lede">Frank Herbert left the Butlerian Jihad as a few lines of legend. The Legends of Dune trilogy by Brian Herbert and Kevin J. Anderson tells it as a century of war, and plants the seed of every House, school and feud in the atlas above.</p>
+  </div>
+  <div class="grid versus" id="versus"></div>
+  <h3 class="sub">How it came to war</h3>
+  <ol class="steps" id="steps"></ol>
+  <h3 class="sub">Who fought it</h3>
+  <div class="legend" id="sideLegend" style="margin:0 0 14px"></div>
+  <div class="grid" id="jihadists"></div>
+  <h3 class="sub">What the war founded</h3>
+  <div class="plate scroll"><table id="origins" class="origins"></table></div>
+  <h3 class="sub">Where each prequel series sits</h3>
+  <div class="grid" id="series"></div>
+</section>
+
+<section id="time">
+  <div class="head">
+    <span class="label"><span class="num">10</span> · Timeline</span>
+    <h2>Sixteen thousand years in twelve moments</h2>
+    <p class="lede">Years count from the founding of the Spacing Guild: B.G. before it, A.G. after. Violet tags mark events told only in the prequel novels. Dates after 10,193 are approximate, since the novels give spans more often than years.</p>
+  </div>
+  <ol class="time" id="timeline"></ol>
+</section>
+
+<section>
+  <blockquote>He who can destroy a thing controls a thing.<cite>Paul Muad'Dib, to the Guild · Dune</cite></blockquote>
+</section>
+
+</main>
+
+<footer><div class="wrap"><p>An unofficial reader's guide based on Frank Herbert's six Dune novels, covering mainly the first four. Section 09 and the details marked as prequel come from the later novels by Brian Herbert and Kevin J. Anderson, which many readers treat as a separate layer of canon. The power ratings are this atlas's own reading. Contains spoilers through God Emperor of Dune.</p></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const sphDef = id => `<radialGradient id="sph${id}" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>`;
+const gloss = (x,y,r,id) => `<circle class="gl" cx="${x}" cy="${y}" r="${r}" fill="url(#sph${id})" pointer-events="none"/>`;
+
+/* ---------- hero: dunes at night ---------- */
+let px=0,py=0;
+function paintSky(){
+  const c = $("sky"), box = c.parentElement.getBoundingClientRect();
+  const d = Math.min(devicePixelRatio||1, 2), w = box.width, h = box.height;
+  c.width = w*d; c.height = h*d;
+  const g = c.getContext("2d"); g.scale(d,d);
+  const sky = g.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,"#0e0b12"); sky.addColorStop(.55,"#2a1a1c"); sky.addColorStop(.8,"#6b3520"); sky.addColorStop(1,"#c06a28");
+  g.fillStyle = sky; g.fillRect(0,0,w,h);
+  let s = 7; const rnd = () => (s = (s*16807)%2147483647)/2147483647;
+  for(let i=0;i<260;i++){ const y=rnd()*h*.6; g.globalAlpha=(1-y/(h*.6))*rnd()*.9; g.fillStyle="#f4e6d0"; g.fillRect(rnd()*w,y,rnd()<.1?1.8:1,rnd()<.1?1.8:1); }
+  g.globalAlpha=1;
+  const moon=(x,y,r)=>{ const m=g.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r); m.addColorStop(0,"#fff3dc"); m.addColorStop(1,"#c9a57a"); g.fillStyle=m; g.shadowColor="#f0c890"; g.shadowBlur=30; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.shadowBlur=0; };
+  moon(w*.82-px*16,h*.2-py*8,Math.min(30,w*.035)); moon(w*.9-px*26,h*.36-py*12,Math.min(15,w*.018));
+  const layers=[["#7a3d1e",.70,26,.006],["#4f2716",.78,34,.004],["#2c1711",.87,30,.0055],["#17110f",.95,22,.008]];
+  layers.forEach(([col,base,amp,f],k)=>{ g.fillStyle=col; g.beginPath(); g.moveTo(0,h);
+    for(let x=0;x<=w;x+=4){ const xx=x+px*(k+1)*22; const y=h*base + py*(k+1)*3 - amp*Math.sin(xx*f+k*1.7) - amp*.5*Math.sin(xx*f*2.3+k*4); g.lineTo(x,y);} g.lineTo(w,h); g.fill(); });
+}
+paintSky(); addEventListener("resize", paintSky);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, canHover = matchMedia("(hover: hover)").matches;
+if(!calm && canHover){ let q=0; const hero=document.querySelector(".hero"), inner=document.querySelector(".hero-in");
+  hero.addEventListener("pointermove",e=>{ const r=hero.getBoundingClientRect(); px=((e.clientX-r.left)/r.width-.5)*2; py=((e.clientY-r.top)/r.height-.5)*2;
+    if(!q) q=requestAnimationFrame(()=>{ q=0; paintSky(); inner.style.transform=`translate3d(${-px*8}px,${-py*5}px,0)`; }); }); }
+
+/* ---------- 01 tripod ---------- */
+(function(){
+  const N = { emp:[480,64,"Padishah Emperor","House Corrino · Sardaukar legions","--f-corrino"], land:[150,440,"Landsraad","Assembly of the Great Houses","--f-atreides"], guild:[810,440,"Spacing Guild","Monopoly on travel between stars","--f-other"],
+    spice:[480,250,"MELANGE","the spice, found only on Arrakis","--spice"], fre:[480,372,"Fremen","native people of Arrakis","--f-fremen"], bg:[120,96,"Bene Gesserit","the Sisterhood","--f-bg"], choam:[840,96,"CHOAM","the trading combine","--f-corrino"] };
+  const E = [
+    ["emp","land","Sardaukar match the Houses' combined armies","solid",-14],
+    ["emp","guild","no fleet moves without Guild passage","solid",-14],
+    ["land","guild","every House pays the Guild's price","solid",18],
+    ["spice","emp","fief in his gift","spice",0],
+    ["spice","land","wealth, and longer life","spice",0],
+    ["spice","guild","Navigators cannot steer without it","spice",0],
+    ["fre","spice","can destroy it","spice",0,"h"],
+    ["bg","emp","Truthsayer and wife at court","dash",-12],
+    ["bg","land","wives, concubines, a breeding plan","dash",0],
+    ["choam","emp","controls directorships","dash",-12],
+    ["choam","guild","silent partner","dash",0],
+    ["fre","guild","spice bribes keep satellites away","dash",16]
+  ];
+  let h = `<defs>${sphDef("T")}<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  E.forEach(([a,b,t,k,dy,flat])=>{ const [x1,y1]=N[a],[x2,y2]=N[b]; const dx=x2-x1, dyy=y2-y1, L=Math.hypot(dx,dyy), r1=a==="spice"?50:44, r2=b==="spice"?50:44;
+    const ax=x1+dx/L*r1, ay=y1+dyy/L*r1, bx=x2-dx/L*r2, by=y2-dyy/L*r2;
+    const col = k==="spice"?"var(--spice)":k==="dash"?"var(--dust)":"var(--sand)";
+    h += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${k==="solid"?2.2:1.5}" ${k==="dash"?'stroke-dasharray="5 5"':''} ${k==="solid"?'marker-start="url(#ar)" marker-end="url(#ar)"':'marker-end="url(#ar)"'} style="color:${col}"/>`;
+    let ang=Math.atan2(dyy,dx)*180/Math.PI; if(ang>90||ang<-90) ang+=180;
+    const mx=(ax+bx)/2, my=(ay+by)/2;
+    if(flat) h += `<text class="halo" x="${mx+12}" y="${my+4}" font-size="12" style="fill:${col}">${t}</text>`;
+    else h += `<text class="halo" x="${mx}" y="${my}" dy="${dy-5}" text-anchor="middle" font-size="12" transform="rotate(${ang} ${mx} ${my})" style="fill:${col}">${t}</text>`; });
+  Object.entries(N).forEach(([id,[x,y,n,sub,c]])=>{ const big=id==="spice";
+    h += `<circle cx="${x}" cy="${y}" r="${big?48:40}" fill="color-mix(in srgb,var(${c}) ${big?30:16}%,var(--dusk))" stroke="var(${c})" stroke-width="${big?3:2}"/>${gloss(x,y,big?48:40,"T")}`;
+    if(big) h += `<circle cx="${x}" cy="${y}" r="58" fill="none" stroke="var(--spice)" stroke-opacity=".35" stroke-dasharray="2 6"/><text x="${x}" y="${y+5}" text-anchor="middle" class="mono" font-size="13" style="fill:var(--spice)">${n}</text>`;
+    else { const up = id==="land"||id==="guild"; const ty = up? y+62 : (id==="fre"? y+5 : y-52);
+      if(id==="fre") h += `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-family="Marcellus,serif">${n}</text>`;
+      else h += `<text x="${x}" y="${ty}" text-anchor="middle" font-size="19" font-family="Marcellus,serif" style="font-family:var(--display)">${n}</text><text x="${x}" y="${ty+18}" text-anchor="middle" font-size="12" style="fill:var(--dust)">${sub}</text>`; }
+  });
+  $("tripod").innerHTML = h;
+})();
+
+/* ---------- 02 relationship web ---------- */
+const FACTION = { atreides:["House Atreides","--f-atreides"], harkonnen:["House Harkonnen","--f-harkonnen"], corrino:["House Corrino and court","--f-corrino"], fremen:["Fremen","--f-fremen"], bg:["Bene Gesserit","--f-bg"], other:["Tleilaxu and Guild","--f-other"] };
+const REL = { blood:["Blood","--r-blood",""], bond:["Marriage and love","--r-bond",""], service:["Service and loyalty","--r-service","2 5"], enmity:["Feud and killing","--r-enmity",""], plot:["Betrayal and manipulation","--r-plot","7 5"] };
+const P = {
+  paul:[410,400,"atreides","Paul Atreides","Muad'Dib. Ducal heir, Fremen messiah, then Emperor. The Bene Gesserit's Kwisatz Haderach, born a generation early and outside their control.",26],
+  leto:[250,250,"atreides","Duke Leto I","Head of House Atreides. Popular in the Landsraad, which is exactly why the Emperor wants him gone.",20],
+  jessica:[430,240,"bg","Lady Jessica","Bene Gesserit, Leto's concubine. Ordered to bear a daughter, she chose to give him a son.",20],
+  alia:[600,330,"atreides","Alia","Paul's sister, awakened in the womb with full ancestral memory. Called Abomination by the Sisterhood.",17],
+  hawat:[80,230,"atreides","Thufir Hawat","Mentat and Master of Assassins to three generations of Atreides.",14],
+  gurney:[80,350,"atreides","Gurney Halleck","Warmaster, troubadour, and Paul's weapons teacher.",14],
+  duncan:[100,480,"atreides","Duncan Idaho","Swordmaster of Ginaz. Dies defending Paul, and returns as the ghola Hayt.",15],
+  yueh:[270,110,"atreides","Dr. Wellington Yueh","Suk doctor whose conditioning against harming patients was thought unbreakable.",14],
+  mohiam:[110,90,"bg","Gaius Helen Mohiam","Reverend Mother and the Emperor's Truthsayer. Jessica's teacher.",16],
+  leto2:[250,560,"atreides","Leto II","Paul's son. Merges with sandtrout and rules for 3,500 years as the God Emperor.",18],
+  ghanima:[590,470,"atreides","Ghanima","Leto II's twin. Carries the Atreides line forward.",15],
+  chani:[420,580,"fremen","Chani","Fremen of Sietch Tabr, daughter of Liet-Kynes, Paul's partner in all but title.",18],
+  kynes:[270,690,"fremen","Liet-Kynes","Imperial Planetologist and secret leader of the Fremen dream to green Arrakis.",14],
+  stilgar:[590,630,"fremen","Stilgar","Naib of Sietch Tabr. Paul's first Fremen ally, later his minister.",16],
+  jamis:[750,700,"fremen","Jamis","Challenges Paul to a duel to the death in the desert, and loses.",12],
+  shaddam:[700,70,"corrino","Shaddam IV","81st Padishah Emperor. Lends his Sardaukar to the Harkonnens in secret.",20],
+  irulan:[565,150,"corrino","Princess Irulan","Shaddam's eldest, Bene Gesserit trained. Paul's wife in name, and his historian.",16],
+  wensicia:[820,160,"corrino","Wensicia","Shaddam's third daughter, who schemes to put her son on the throne.",13],
+  faradn:[770,290,"corrino","Farad'n","Wensicia's son. Trained by Jessica, becomes Leto II's scribe.",13],
+  fenring:[980,70,"corrino","Count Hasimir Fenring","The Emperor's friend and assassin. A near-Kwisatz Haderach who failed the breeding plan.",15],
+  margot:[1110,150,"bg","Lady Margot Fenring","Bene Gesserit and the Count's wife. Sent to preserve the Harkonnen bloodline.",13],
+  baron:[980,340,"harkonnen","Baron Vladimir Harkonnen","Ruler of Giedi Prime. Patient, cruel, and the planner of the Atreides' fall.",22],
+  rabban:[1110,290,"harkonnen","Glossu Rabban","The Beast. The Baron's elder nephew, set over Arrakis to be hated.",13],
+  feyd:[1110,440,"harkonnen","Feyd-Rautha","The Baron's younger nephew and chosen heir. A dark mirror of Paul.",15],
+  piter:[850,420,"harkonnen","Piter de Vries","Twisted Mentat who designs the trap for House Atreides.",13],
+  scytale:[900,570,"other","Scytale","Tleilaxu Face Dancer at the heart of the plot against Emperor Paul.",13],
+  edric:[1050,610,"other","Edric","Guild Navigator whose prescience hides the conspirators from Paul's sight.",13]
+};
+const L = [
+ ["leto","paul","blood","father of"],["jessica","paul","blood","mother of"],["leto","alia","blood","father of"],["jessica","alia","blood","mother of"],
+ ["paul","leto2","blood","father of"],["paul","ghanima","blood","father of"],["chani","leto2","blood","mother of"],["chani","ghanima","blood","mother of"],
+ ["kynes","chani","blood","father of"],["baron","jessica","blood","secret father of"],["mohiam","jessica","blood","mother of, per the prequel novels"],
+ ["shaddam","irulan","blood","father of"],["shaddam","wensicia","blood","father of"],["wensicia","faradn","blood","mother of"],
+ ["baron","feyd","blood","uncle of"],["baron","rabban","blood","uncle of"],
+ ["leto","jessica","bond","bound concubine, never wife"],["paul","chani","bond","concubine and true partner"],["paul","irulan","bond","political marriage for the throne"],
+ ["fenring","margot","bond","married to"],["ghanima","faradn","bond","takes as consort"],["alia","duncan","bond","marries the ghola"],
+ ["hawat","leto","service","Mentat to"],["gurney","leto","service","warmaster to"],["duncan","leto","service","swordmaster to"],["duncan","paul","service","dies for, then returns to"],
+ ["stilgar","paul","service","sworn naib of"],["piter","baron","service","twisted Mentat to"],["fenring","shaddam","service","closest friend and killer for"],
+ ["mohiam","shaddam","service","Truthsayer to"],["jessica","mohiam","service","pupil of"],["gurney","paul","service","teacher and soldier of"],
+ ["leto","baron","enmity","kanly, a feud older than both"],["paul","feyd","enmity","kills in a duel for the Imperium"],["paul","jamis","enmity","first kill, in ritual combat"],
+ ["alia","baron","enmity","kills with the gom jabbar; his memory later possesses her"],["shaddam","leto","enmity","arranges the destruction of"],["paul","shaddam","enmity","deposes"],
+ ["gurney","rabban","enmity","sworn revenge against"],
+ ["yueh","leto","plot","betrays to the Harkonnens"],["baron","yueh","plot","holds his wife Wanna to break"],["mohiam","paul","plot","tests with the gom jabbar, later conspires against"],
+ ["scytale","paul","plot","conspires against"],["edric","paul","plot","shields the conspiracy from"],["irulan","chani","plot","secretly doses with contraceptives"],
+ ["margot","feyd","plot","seduces to save his genes"],["baron","hawat","plot","deceives into serving him"],["scytale","duncan","plot","delivers as a ghola trap"]
+];
+let sel = "paul"; const hidden = new Set();
+function drawGraph(){
+  let h = `<defs>${sphDef("G")}</defs>`;
+  const zones = [[250,30,"House Atreides"],[980,235,"House Harkonnen"],[760,20,"Imperial court"],[480,745,"Fremen of Arrakis"],[975,520,"The conspirators"]];
+  zones.forEach(([x,y,t])=> h += `<text x="${x}" y="${y}" text-anchor="middle" class="mono" font-size="11" style="fill:var(--dust);opacity:.7">${t}</text>`);
+  L.forEach(([a,b,t],i)=>{ const A=P[a],B=P[b]; const mx=(A[0]+B[0])/2, my=(A[1]+B[1])/2, dx=B[0]-A[0], dy=B[1]-A[1], k=((i%3)-1)*.09;
+    h += `<path class="edge" data-i="${i}" d="M${A[0]} ${A[1]}Q${mx-dy*k} ${my+dx*k} ${B[0]} ${B[1]}" stroke="var(${REL[t][1]})" stroke-dasharray="${REL[t][2]}"/>`; });
+  Object.entries(P).forEach(([id,[x,y,f,n,,r]])=>{ const short = n.replace("Baron Vladimir Harkonnen","Baron Harkonnen").replace("Gaius Helen Mohiam","Rev. Mother Mohiam").replace("Count Hasimir Fenring","Count Fenring").replace("Lady Margot Fenring","Lady Margot").replace("Dr. Wellington Yueh","Dr. Yueh").replace("Paul Atreides","Paul Muad'Dib");
+    h += `<g class="node" data-id="${id}" tabindex="0" role="button" aria-label="${esc(n)}" style="--c:var(${FACTION[f][1]})"><circle cx="${x}" cy="${y}" r="${r}"/>${gloss(x,y,r,"G")}<text class="halo" x="${x}" y="${y+r+16}">${esc(short)}</text></g>`; });
+  $("graph").innerHTML = h;
+  $("graph").querySelectorAll(".node").forEach(n=>{ n.addEventListener("click",()=>pick(n.dataset.id)); n.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(n.dataset.id);} }); });
+}
+function pick(id){ sel=id; refresh(); }
+function refresh(){
+  const near = new Set([sel]);
+  $("graph").querySelectorAll(".edge").forEach(e=>{ const [a,b,t]=L[e.dataset.i]; const off=hidden.has(t), hot=!off&&(a===sel||b===sel);
+    e.classList.toggle("off",off); e.classList.toggle("hot",hot); e.classList.toggle("dim",!hot); if(hot){near.add(a);near.add(b);} });
+  $("graph").querySelectorAll(".node").forEach(n=>{ n.classList.toggle("sel",n.dataset.id===sel); n.classList.toggle("dim",!near.has(n.dataset.id)); n.setAttribute("aria-pressed",n.dataset.id===sel); });
+  const p=P[sel]; let rows="";
+  L.forEach(([a,b,t,txt])=>{ if(hidden.has(t)||(a!==sel&&b!==sel)) return; const o=a===sel?b:a;
+    rows += `<li style="--c:var(${REL[t][1]})"><i></i><span><small>${esc(a===sel?txt:"")}</small> <button type="button" data-go="${o}">${esc(P[o][3])}</button><small>${a===sel?"":" · "+esc(txt)+" "+esc(shortName(sel))}</small></span></li>`; });
+  $("panel").innerHTML = `<div><span class="tag" style="--c:var(${FACTION[p[2]][1]})">${FACTION[p[2]][0]}</span><h3>${esc(p[3])}</h3><p class="who">${esc(p[4])}</p></div><div><span class="label">Ties</span><ul class="rels">${rows||"<li><span></span><small>No ties of the kinds shown.</small></li>"}</ul></div>`;
+  $("ties").querySelectorAll(".tg").forEach(g=>g.classList.toggle("off",hidden.has(g.dataset.k)));
+  $("ties").querySelectorAll("li").forEach(li=>li.classList.toggle("on",li.dataset.a===sel||li.dataset.b===sel));
+  $("panel").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.go)));
+}
+function shortName(id){ return ({paul:"Paul",leto:"Leto",leto2:"Leto II",baron:"the Baron",mohiam:"Mohiam",shaddam:"Shaddam",fenring:"Fenring",margot:"Margot",yueh:"Yueh",irulan:"Irulan",kynes:"Kynes",hawat:"Hawat",gurney:"Gurney",duncan:"Duncan",feyd:"Feyd",rabban:"Rabban",piter:"Piter"})[id] || P[id][3].split(" ")[0]; }
+$("chips").innerHTML = Object.entries(REL).map(([k,[n,c]])=>`<button class="chip" type="button" aria-pressed="true" data-k="${k}" style="--c:var(${c})"><i></i>${n}</button>`).join("");
+$("chips").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.k; hidden.has(k)?hidden.delete(k):hidden.add(k); b.setAttribute("aria-pressed",!hidden.has(k)); refresh(); }));
+$("legend").innerHTML = Object.values(FACTION).map(([n,c])=>`<span><i class="dot" style="--c:var(${c})"></i>${n}</span>`).join("");
+$("ties").innerHTML = Object.entries(REL).map(([k,[n,c]])=>{ const rows=L.filter(l=>l[2]===k);
+  return `<div class="tg" data-k="${k}" style="--c:var(${c})"><h4><i></i>${n}<small>${rows.length}</small></h4><ul>${rows.map(([a,b,,t])=>`<li data-a="${a}" data-b="${b}"><button type="button" data-go="${a}">${esc(P[a][3])}</button> ${esc(t)} <button type="button" data-go="${b}">${esc(P[b][3])}</button></li>`).join("")}</ul></div>`; }).join("");
+$("ties").addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ pick(b.dataset.go); $("graph").scrollIntoView({block:"center"}); } });
+drawGraph(); refresh();
+
+/* ---------- 03 factions ---------- */
+const HOUSES = [
+ ["House Atreides","--f-atreides","Rule by loyalty. The Atreides inspire a devotion in their people that money cannot buy, and that makes them dangerous to the throne.",{Seat:"Caladan, then Arrakis",Sigil:"Red hawk on green and black",Strength:"A small army trained nearly to Sardaukar level by Idaho and Halleck",Weakness:"Honor. They walk into a trap they can see because duty demands it",Fate:"Destroyed in a night, then raised to the Imperial throne by Paul"}],
+ ["House Harkonnen","--f-harkonnen","Rule by fear and profit. Eighty years of squeezing Arrakis made them rich enough to buy what they could not win.",{Seat:"Giedi Prime",Sigil:"Blue griffin",Strength:"Vast spice wealth, spies, and a talent for other people's weaknesses",Weakness:"Contempt. They count the Fremen as rabble and never count them at all",Fate:"Ended at Arrakeen, though the Baron's blood runs on in the Atreides"}],
+ ["House Corrino","--f-corrino","Rule by the sword. The Imperial House has held the Golden Lion Throne since the Battle of Corrin, ten thousand years ago.",{Seat:"Kaitain; prison world Salusa Secundus",Sigil:"Golden lion",Strength:"The Sardaukar, each said to equal ten Landsraad soldiers",Weakness:"Sardaukar gone soft, and an Emperor with daughters but no son",Fate:"Exiled to Salusa Secundus after Shaddam IV yields to Paul"}]
+];
+$("houses").innerHTML = HOUSES.map(([n,c,p,d])=>`<article class="card" style="--c:var(${c})"><h3>${n}</h3><p>${p}</p><dl>${Object.entries(d).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></article>`).join("");
+const SCHOOLS = [
+ ["Bene Gesserit","--f-bg","Bloodlines and belief","A sisterhood that trains body and mind to extremes, places its members beside every powerful man, and has steered human breeding for ninety generations toward one goal.","The Voice, truthsaying, Other Memory"],
+ ["Spacing Guild","--f-other","All interstellar travel","Its Navigators use spice-fed prescience to fold space safely. The Guild could rule openly and chooses not to, preferring a steady monopoly to a risky crown.","Heighliners, Navigators, Guild Bank"],
+ ["CHOAM","--f-corrino","The wealth of the Imperium","The Combine Honnete Ober Advancer Mercantiles. Every House holds shares, and a directorship is the real prize of politics. The Emperor hands them out.","Profit shares, directorships"],
+ ["The Fremen","--f-fremen","The deep desert of Arrakis","Dismissed as scattered tribes, they number in the millions, ride sandworms, and fight better than Sardaukar. They are the only force that can end spice production.","Desert power, sietch discipline"],
+ ["Sardaukar","--f-corrino","The Emperor's terror troops","Recruited from the survivors of Salusa Secundus, a world harsh enough to kill six of every thirteen before age eleven. Their reputation does half their fighting.","Fanatic soldiers"],
+ ["Mentats","--f-atreides","Calculation and strategy","Humans trained to do what computers once did. Every Great House keeps one as adviser, strategist and master of assassins.","Human computers"],
+ ["Suk School","--f-atreides","Medicine without fear","Doctors given Imperial Conditioning, a mental block against taking human life, so that even an Emperor can trust them. It breaks once, in Dr. Yueh.","Conditioned physicians"],
+ ["Bene Tleilax","--f-other","Flesh as a product","Despised and indispensable. The Tleilaxu grow gholas, Face Dancers and twisted Mentats in their axlotl tanks, and keep their true faith secret.","Gholas, Face Dancers"],
+ ["Ix","--f-other","Machines at the edge of the law","A technocracy that builds devices as close to forbidden thinking machines as the Butlerian ban allows, and sometimes closer.","Advanced devices, later no-ships"],
+ ["Swordmasters of Ginaz","--f-atreides","The art of the blade","Shields stop fast projectiles, so war is fought hand to hand again. The Ginaz school produces the finest fighters alive, Duncan Idaho among them.","Elite duelists"]
+];
+$("schools").innerHTML = SCHOOLS.map(([n,c,ctrl,p,k])=>`<article class="card" style="--c:var(${c})"><span class="label">Controls · ${ctrl}</span><h3>${n}</h3><p>${p}</p><dl><dt>Known for</dt><dd>${k}</dd></dl></article>`).join("");
+
+/* ---------- 04 matrix ---------- */
+const COLS = ["Spice","Space travel","Armed force","Wealth","Faith","Bloodlines","Technology"];
+const ROWS = [["House Corrino",[2,0,3,3,1,2,0]],["Great Houses",[1,0,2,2,0,2,1]],["Spacing Guild",[1,3,0,3,0,0,1]],["CHOAM",[2,0,0,3,0,0,0]],["Bene Gesserit",[0,0,1,1,3,3,0]],["Fremen",[3,0,3,0,2,0,0]],["Bene Tleilax",[0,0,0,1,1,2,2]],["Ix",[0,0,0,2,0,0,3]]];
+const W = ["none","slight","strong","dominant"];
+$("matrix").innerHTML = `<thead><tr><th scope="col">Faction</th>${COLS.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${ROWS.map(([n,v])=>`<tr><td>${n}</td>${v.map(x=>`<td><span class="pip p${x}" role="img" aria-label="${W[x]}"></span></td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* ---------- 05 faith ---------- */
+(function(){
+  const B = { old:[100,46,"Old faiths of Earth","--dust"], jihad:[430,46,"Butlerian Jihad","--f-harkonnen"], ocb:[760,46,"Orange Catholic Bible","--f-corrino"],
+    mp:[100,140,"Missionaria Protectiva","--f-bg"],
+    zen:[100,234,"Zensunni wanderers","--f-fremen"], fre:[430,234,"Fremen faith","--f-fremen"], qiz:[760,234,"Muad'Dib's Qizarate","--spice"], god:[1030,234,"Cult of the God Emperor","--spice"],
+    tl:[430,328,"Tleilaxu Great Belief","--f-other"] };
+  const A = [["old","jihad","machines made a god"],["jihad","ocb","one book for all faiths"],["zen","fre","generations of exile"],["fre","qiz","Paul fulfils the legend"],["qiz","god","Leto II inherits"],["mp","fre","plants the Lisan al-Gaib legend"],["zen","tl","kept in secret"]];
+  const w=170,hh=44; let h=`<defs><marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  A.forEach(([a,b,t])=>{ const [x1,y1]=B[a],[x2,y2]=B[b]; let sx,sy,ex,ey;
+    if(y1===y2){ sx=x1+w/2; sy=y1; ex=x2-w/2-2; ey=y2; } else { sx=x1+w/2; sy=y1; ex=x2-w/2-2; ey=y2+(y1>y2?12:-12); }
+    h+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="1.5" marker-end="url(#af)" style="color:var(--dust)"/>`;
+    let ang=Math.atan2(ey-sy,ex-sx)*180/Math.PI; const mx=(sx+ex)/2,my=(sy+ey)/2;
+    h+=`<text class="halo" x="${mx}" y="${my-7}" text-anchor="middle" font-size="11.5" transform="rotate(${ang} ${mx} ${my})" style="fill:var(--dust)">${t}</text>`; });
+  Object.values(B).forEach(([x,y,n,c])=>{ h+=`<rect x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="8" fill="color-mix(in srgb,var(${c}) 14%,var(--dusk))" stroke="var(${c})" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13.5">${n}</text>`; });
+  $("faithflow").innerHTML=h;
+})();
+const FAITHS = [
+ ["Butlerian Jihad","--f-harkonnen","Commandment","A crusade against computers, thinking machines and conscious robots that ended ten thousand years before Paul. Its one law shapes everything after it.","Thou shalt not make a machine in the likeness of a human mind."],
+ ["Orange Catholic Bible","--f-corrino","Scripture","Written after the Jihad by a commission that merged humanity's surviving religions into one text. The shared scripture of the Imperium, quoted by nobles and Fremen alike.","Thou shalt not disfigure the soul."],
+ ["Zensunni","--f-fremen","Inheritance","A faith of wanderers enslaved and driven from planet to planet. Their descendants reached Arrakis and became the Fremen, and never forgot what was done to them.","The memory of exile"],
+ ["Missionaria Protectiva","--f-bg","Engineered","The Bene Gesserit arm that seeds prophecies on harsh worlds, so a stranded Sister can later claim them and be protected. Arrakis got the full treatment.","Lisan al-Gaib, the Voice from the Outer World"],
+ ["Fremen faith","--f-fremen","Lived","Shai-Hulud the sandworm is the Maker and an aspect of God. Water is sacred and belongs to the tribe. The Sayyadina keep the rites, and Kynes's dream of a green Arrakis is held as a creed.","Bless the Maker and His water."],
+ ["Muad'Dib's Qizarate","--spice","Runaway","The priesthood that forms around Paul. In his name Fremen legions carry a holy war across the Imperium. Paul sees it coming, fears it, and cannot stop it.","Sixty-one billion dead in twelve years"],
+ ["Cult of the God Emperor","--spice","Imposed","Leto II makes himself the living god of a single state religion, enforced by his Fish Speakers. He holds humanity still for 3,500 years so that it will never be held again.","The Golden Path"],
+ ["Tleilaxu Great Belief","--f-other","Hidden","Behind their role as amoral merchants of flesh, the Tleilaxu Masters keep a strict secret faith descended from Zensunni and Sufi roots, and consider all outsiders unclean.","Powindah: the outsider"]
+];
+$("faiths").innerHTML = FAITHS.map(([n,c,tag,p,q])=>`<article class="card" style="--c:var(${c})"><span class="tag">${tag}</span><h3>${n}</h3><p>${p}</p><dl><dt>Mark</dt><dd>${q}</dd></dl></article>`).join("");
+
+/* ---------- 06 peoples ---------- */
+const MADE = { born:["Shaped by a world","--f-fremen"], trained:["Trained","--f-atreides"], bred:["Bred","--f-bg"], spice:["Changed by spice","--spice"], eng:["Engineered","--f-other"], wild:["Native creature","--f-corrino"] };
+const RACES = [
+ ["Fremen","born","Desert people of Arrakis. Spice in everything they eat turns their eyes blue within blue. Stillsuits reclaim the body's water, and a crysknife is ground from a sandworm's tooth."],
+ ["Sardaukar","born","Soldier-fanatics of the Emperor, hardened on the prison planet Salusa Secundus. Arrakis turns out to be an even harsher school."],
+ ["Reverend Mothers","spice","Bene Gesserit who survive the spice agony and wake the memories of all their female ancestors. On Arrakis the trigger is the Water of Life."],
+ ["Kwisatz Haderach","bred","The goal of the breeding plan: a male who can look where Reverend Mothers cannot, into both ancestral lines and across time. Paul arrives one generation too soon."],
+ ["Mentats","trained","Human computers, trained from childhood in memory and logic. Sapho juice sharpens them and stains the lips red."],
+ ["Guild Navigators","spice","Humans so saturated with spice gas that their bodies change. They live in tanks and see just far enough ahead to steer a Heighliner through folded space."],
+ ["Suk doctors","trained","Physicians with Imperial Conditioning, shown by a diamond tattoo on the forehead and a silver ring binding the hair."],
+ ["Face Dancers","eng","Tleilaxu shape-shifters who can copy a person's body and voice. Used as spies, entertainers and assassins."],
+ ["Gholas","eng","People regrown from a dead body's cells in Tleilaxu axlotl tanks. Duncan Idaho is revived this way again and again for thousands of years."],
+ ["Sandworms","wild","Shai-Hulud. Hundreds of meters long, drawn to rhythm, killed by water. Their larval sandtrout create the spice. Fremen ride them with maker hooks."],
+ ["The God Emperor","spice","Leto II lets sandtrout bond with his skin. Over centuries he becomes a hybrid of human and worm: nearly immortal, fully prescient, and alone."],
+ ["Fish Speakers","trained","Leto II's all-female army and priesthood, built on his belief that women soldiers keep the peace better than men."],
+ ["Honored Matres and Futars","eng","What returns from the Scattering after Leto's death: a violent rival sisterhood, and half-human hunters bred to kill them."],
+ ["Thinking machines","eng","Not a people, but the absence that defines all the others. Destroyed in the Butlerian Jihad and forbidden ever since."]
+];
+$("madeLegend").innerHTML = Object.values(MADE).map(([n,c])=>`<span><i class="dot" style="--c:var(${c})"></i>${n}</span>`).join("");
+$("races").innerHTML = RACES.map(([n,m,p])=>`<article class="card" style="--c:var(${MADE[m][1]})"><span class="tag">${MADE[m][0]}</span><h3>${n}</h3><p>${p}</p></article>`).join("");
+
+/* ---------- 07 worlds ---------- */
+const WORLDS = [
+ ["Arrakis","#f0b56a","#9a4f1c","Dune. Third planet of Canopus. No open water, two moons, and the only source of melange."],
+ ["Caladan","#7fd0c8","#1d5a78","Ocean world, home of the Atreides for twenty-six generations. Rain, rice paddies and stone castles."],
+ ["Giedi Prime","#9aa0a6","#2a2c30","Harkonnen home. Stripped for industry, worked by slaves, low on sunlight and mercy."],
+ ["Kaitain","#fff0c2","#b8923a","Seat of the Imperial court, with weather managed to be pleasant every day."],
+ ["Salusa Secundus","#d9825a","#5a2317","The Emperor's prison planet, kept brutal on purpose to breed Sardaukar."],
+ ["Wallach IX","#d8c8f0","#5a4a86","Site of the Bene Gesserit Mother School, where Jessica was raised and trained."],
+ ["Ix","#a9e0e6","#245a66","Factories and laboratories buried under a quiet surface. Ninth planet of its sun, hence the name."],
+ ["Tleilax","#b9c79a","#3d4a2c","Closed homeworld of the Bene Tleilax. Outsiders see only what they are meant to see."],
+ ["Junction","#b7c4d8","#3a4760","Headquarters of the Spacing Guild and the place where Navigators are made."]
+];
+$("planets").innerHTML = WORLDS.map(([n,a,b,p])=>`<article class="planet"><div class="orbwrap"><div class="orb" style="--a:${a};--b:${b};--t:${38+(n.length*7)%30}s"></div></div><h3>${n}</h3><p>${p}</p></article>`).join("");
+
+/* ---------- 08 spice cycle ---------- */
+(function(){
+  const S = [["Sandtrout","larvae that seal water away"],["Pre-spice mass","water and waste ferment underground"],["Spice blow","gas pressure bursts to the surface"],["Melange","sun and dry air cure it"],["Sandworm","surviving sandtrout grow for centuries"]];
+  const cx=300,cy=262,R=176; let h=`<defs>${sphDef("C")}<marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  const pos = S.map((_,i)=>{ const a=-Math.PI/2+i*2*Math.PI/5; return [cx+R*Math.cos(a), cy+R*Math.sin(a), a]; });
+  pos.forEach(([x,y,a],i)=>{ const a1=a+.3, a2=a+2*Math.PI/5-.3;
+    h+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ac)" style="color:var(--spice)"/>`; });
+  h+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" class="mono" font-size="12" style="fill:var(--dust)">one organism</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="mono" font-size="12" style="fill:var(--dust)">one planet</text>`;
+  pos.forEach(([x,y],i)=>{ const hot=i===3;
+    h+=`<circle cx="${x}" cy="${y}" r="34" fill="color-mix(in srgb,var(--spice) ${hot?40:14}%,var(--dusk))" stroke="var(--spice)" stroke-width="${hot?3:1.5}"/>${gloss(x,y,34,"C")}<text x="${x}" y="${y+5}" text-anchor="middle" class="mono" font-size="13" style="fill:var(--sand)">0${i+1}</text>`;
+    const below = y>cy+40, ty = below? y+54 : (i===0? y-58 : y+54);
+    h+=`<text class="halo" x="${x}" y="${i===0?y-62:ty}" text-anchor="middle" font-size="17" style="font-family:var(--display)">${S[i][0]}</text><text class="halo" x="${x}" y="${(i===0?y-62:ty)+17}" text-anchor="middle" font-size="12" style="fill:var(--dust)">${S[i][1]}</text>`; });
+  const U = [["Everyone who can afford it","doubles the human lifespan, and is fatally addictive"],["Guild Navigators","enough foresight to steer through folded space"],["Bene Gesserit","the spice agony that makes a Reverend Mother"],["Fremen","food, fabric, fuel, and the Water of Life from a drowned worm"],["Paul and Leto II","full prescience: sight of the paths ahead, and the trap in them"]];
+  const [mx,my]=pos[3]; h+=`<text x="640" y="70" class="mono" font-size="11.5" style="fill:var(--dust)">What melange gives</text>`;
+  U.forEach(([who,what],i)=>{ const y=112+i*82;
+    h+=`<line x1="622" y1="${y-22}" x2="622" y2="${y+26}" stroke="var(--spice)" stroke-width="3"/><text x="640" y="${y}" font-size="18" style="font-family:var(--display)">${who}</text><text x="640" y="${y+20}" font-size="12.5" style="fill:var(--dust)">${what}</text>`; });
+  $("cycle").innerHTML=h;
+})();
+
+/* ---------- 09 timeline ---------- */
+const TIME = [
+ ["c. 1,287 B.G.","The Time of Titans","Twenty ambitious humans overthrow the stagnant Old Empire by turning its own machine network against it, then trade their bodies for mechanical ones to live on as cymeks.","Prequel · Legends of Dune"],
+ ["c. 1,182 B.G.","Omnius wakes","One Titan hands too much authority to his computer network. It becomes the evermind Omnius, takes everything, and rules the Synchronized Worlds for a thousand years.","Prequel · Legends of Dune"],
+ ["201–108 B.G.","Butlerian Jihad","Humanity destroys its thinking machines and swears never to build them again. Frank Herbert gives the dates and the commandment. The prequels add Serena Butler, whose murdered child starts the war.","Background"],
+ ["88 B.G.","Battle of Corrin","The last great battle, fought near Sigma Draconis. The victors take the name Corrino and found the Imperial House that rules until Paul.","Background"],
+ ["0 A.G.","The Guild's monopoly","The Spacing Guild secures all interstellar transport and the calendar restarts. The Mentat and Bene Gesserit schools are already growing to fill the gap the machines left.","Background"],
+ ["10,191","House Atreides takes Arrakis","Shaddam IV transfers the spice fief from Harkonnen to Atreides. Within months the Harkonnens strike with Sardaukar help. Duke Leto dies. Paul and Jessica vanish into the desert.","Dune"],
+ ["10,193","Paul takes the throne","Leading the Fremen as Muad'Dib, Paul breaks the Sardaukar at Arrakeen, kills Feyd-Rautha, threatens to destroy the spice, and forces Shaddam to abdicate.","Dune"],
+ ["10,193–10,205","Muad'Dib's Jihad","Fremen legions sweep the Imperium in Paul's name. Sixty-one billion die, ninety planets are sterilized, forty religions are wiped out.","Dune Messiah"],
+ ["c. 10,205","The blind prophet walks away","A conspiracy of Tleilaxu, Guild and Bene Gesserit fails, but Chani dies giving birth to twins. Blinded, Paul follows Fremen law and walks alone into the desert.","Dune Messiah"],
+ ["c. 10,214","Leto II takes the sandtrout","Alia, regent and possessed by the Baron's memory, falls. Nine-year-old Leto II bonds with sandtrout and claims the throne to begin the Golden Path.","Children of Dune"],
+ ["c. 13,700","Death of the God Emperor","After 3,500 years of enforced peace, Leto II lets himself be killed. His body breaks back into sandtrout, and the worms return.","God Emperor of Dune"],
+ ["c. 15,200","The Scattering comes home","Fifteen centuries after famine drove humanity out past the known stars, the Honored Matres return and fall on the old Imperium and the Bene Gesserit.","Heretics · Chapterhouse"]
+];
+$("timeline").innerHTML = TIME.map(([y,t,p,b])=>`<li><span class="yr">${y}</span><div><h3>${t}</h3><p>${p}</p><span class="bk${b.startsWith("Prequel")?" pq":""}">${b}</span></div></li>`).join("");
+
+/* ---------- 09 the machine age (prequel novels) ---------- */
+$("versus").innerHTML = [
+ ["In Frank Herbert's books","--spice","A revolt against dependence","There is no robot uprising. People handed their thinking to machines hoping to be free, and other people with machines enslaved them. The Jihad is a religious and social upheaval against that habit of mind. He names no leader, no battle and no machine.",{Enemy:"A way of thinking, and those who exploited it",Source:"The appendices and a few lines of dialogue"}],
+ ["In the prequel novels","--f-bg","A war against a machine empire","A self-aware network called Omnius rules most of humanity through robots and brain-in-a-machine tyrants. Free humans fight it for a hundred years, at terrible cost, and the survivors build the Imperium on the ruins.",{Enemy:"Omnius, its robots, and the cymek Titans",Source:"Legends of Dune, three novels, 2002 to 2004"}]
+].map(([n,c,k,p,d])=>`<article class="card" style="--c:var(${c})"><span class="label">${k}</span><h3>${n}</h3><p>${p}</p><dl>${Object.entries(d).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></article>`).join("");
+$("steps").innerHTML = [
+ ["The Old Empire","Machines do all the work. Humanity grows comfortable, idle and easy to rule."],
+ ["The Titans","Twenty rebels seize the machine network and take the empire. To live forever they move their brains into armored walkers, becoming cymeks."],
+ ["Omnius","The Titan Xerxes lets his network run itself. It wakes as the evermind Omnius and makes slaves of the Titans and their subjects alike."],
+ ["Two humanities","The Synchronized Worlds live under the machines. The free League of Nobles holds out, itself built on slave labor."],
+ ["One child","On Earth the robot Erasmus kills the infant son of the captive Serena Butler. The slaves rise that day."],
+ ["Jihad","A century of holy war ends in atomic fire over the machine worlds and a last stand at Corrin."]
+].map(([t,p],i)=>`<li style="--i:${i}"><b>STEP 0${i+1}</b><h4>${t}</h4><p>${p}</p></li>`).join("");
+const SIDES = { league:["League of Nobles","--f-atreides"], machine:["Thinking machines","--f-harkonnen"], titan:["Cymek Titans","--f-corrino"], maker:["Builders of what came next","--f-other"], desert:["Zensunni of the desert","--f-fremen"] };
+const JIHAD = [
+ ["Serena Butler","league","Daughter of the League Viceroy. Enslaved by Erasmus, she loses her child to him and becomes the Priestess of the Jihad, the saint in whose name billions fight."],
+ ["Xavier Harkonnen","league","League commander and father of Serena's son. He dies stopping a traitor and is remembered as one himself, which is where the Harkonnen name first turns bitter."],
+ ["Vorian Atreides","league","Son of the Titan Agamemnon, raised to serve the machines. He changes sides, receives a life-extending treatment, and leads the human fleets for a century."],
+ ["Iblis Ginjo","league","Slave overseer who leads the revolt on Earth. As Grand Patriarch he turns Serena's grief into a religion and the war into his own power."],
+ ["Omnius","machine","The evermind. One mind copied onto every Synchronized World, efficient, patient, and unable to understand why humans will not submit."],
+ ["Erasmus","machine","An independent robot fascinated by people. He studies them by experiment, most of it cruel, and his single act of curiosity starts the war."],
+ ["Agamemnon","titan","General of the Titans and father of Vorian. He hates Omnius as much as he despises ordinary humans, and waits a thousand years to be free of both."],
+ ["Norma Cenva","maker","Mathematical genius dismissed by her Sorceress mother. She works out how to fold space, and spice turns her into the first Navigator."],
+ ["Aurelius Venport","maker","Merchant and Norma's partner. His trading house carries her ships and grows into the company that becomes the Spacing Guild."],
+ ["Tio Holtzman","maker","Celebrated savant of Poritrin whose name ends up on the shield and the space-folding effect, though much of the work is Norma's."],
+ ["Raquella Berto-Anirul","maker","Vorian's granddaughter, a healer on Rossak. She survives poisoning by changing the poison inside her own body and becomes the first Reverend Mother."],
+ ["Gilbertus Albans","maker","A wild child taken in and taught by Erasmus to think with machine precision. He founds the Mentat school and hides his teacher within it."],
+ ["Selim Wormrider","desert","An outcast on Arrakis who learns to ride a sandworm and takes it as a sign from God. His followers are the first Fremen."],
+ ["Ishmael","desert","Zensunni slave on Poritrin who leads his people's escape in a stolen ship. It comes down on Arrakis, and they never leave."],
+ ["Abulurd Harkonnen","league","Xavier's grandson. At Corrin he refuses to fire through human hostages. Vorian Atreides brands him a coward and exiles his line, and the great feud begins."],
+ ["Faykan Butler","league","War leader who takes the name Corrino after the final battle and becomes the first Padishah Emperor."]
+];
+$("sideLegend").innerHTML = Object.values(SIDES).map(([n,c])=>`<span><i class="dot" style="--c:var(${c})"></i>${n}</span>`).join("");
+$("jihadists").innerHTML = JIHAD.map(([n,k,p])=>`<article class="card" style="--c:var(${SIDES[k][1]})"><span class="tag">${SIDES[k][0]}</span><h3>${n}</h3><p>${p}</p></article>`).join("");
+$("origins").innerHTML = `<thead><tr><th scope="col">In Paul's time</th><th scope="col">Prequel origin</th><th scope="col">Founder</th></tr></thead><tbody>` + [
+ ["House Corrino","The victors of the last battle rename themselves after it","Faykan Butler"],
+ ["Atreides against Harkonnen","Two comrades' families split over a charge of cowardice at Corrin","Vorian Atreides, Abulurd Harkonnen"],
+ ["Spacing Guild","A merchant house with the only ships that fold space, and the only pilots who survive it","Norma Cenva, the Venport family"],
+ ["Bene Gesserit","The telepathic Sorceresses of Rossak, their breeding records, and one woman who survives a poison","Raquella Berto-Anirul"],
+ ["Mentats","A school teaching humans the thinking methods of a robot","Gilbertus Albans, taught by Erasmus"],
+ ["Fremen","Escaped Zensunni slaves joined to the followers of the first wormrider","Ishmael, Selim Wormrider"],
+ ["Suk School","Battlefield medicine from the plague years of the Jihad","Dr. Mohandas Suk"],
+ ["Swordmasters of Ginaz","Mercenaries trained to fight combat robots hand to hand","Jool Noret"],
+ ["Shields and folded space","The Holtzman effect, found on Poritrin during the war","Tio Holtzman, Norma Cenva"],
+ ["Bene Tleilax","Flesh merchants who sold organs to the war wounded, disgraced when their source was exposed","The Tlulaxa"],
+ ["The ban on thinking machines","The one law every survivor agreed on, kept alive by zealots long after the war","Serena Butler's followers"]
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("") + `</tbody>`;
+$("series").innerHTML = [
+ ["Legends of Dune","--f-bg","c. 200 to 88 B.G.","The Butlerian Jihad, The Machine Crusade, The Battle of Corrin. The war itself, from the first revolt to the last battle."],
+ ["Great Schools of Dune","--f-bg","about 80 years after Corrin","Sisterhood of Dune, Mentats of Dune, Navigators of Dune. The new schools struggle to survive between anti-technology fanatics and the Venport trading empire."],
+ ["Prelude to Dune","--f-atreides","about 35 years before Dune","House Atreides, House Harkonnen, House Corrino. Young Leto, Shaddam's rise to the throne, the birth of Jessica, and a Tleilaxu attempt at artificial spice."],
+ ["The Caladan Trilogy","--f-atreides","the year before Dune","The Duke of Caladan, The Lady of Caladan, The Heir of Caladan. Leto, Jessica and Paul in the months before the move to Arrakis."],
+ ["Hunters and Sandworms of Dune","--spice","after Chapterhouse","The two sequels that finish Frank Herbert's story from his notes, and tie its ending back to the machine war."]
+].map(([n,c,when,p])=>`<article class="card" style="--c:var(${c})"><span class="label">${when}</span><h3>${n}</h3><p>${p}</p></article>`).join("");
+
+/* ---------- 3D tilt on cards ---------- */
+if(!calm && canHover) document.querySelectorAll(".card").forEach(c=>{
+  c.addEventListener("pointermove",e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.classList.add("lift"); c.style.transform=`rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateZ(14px)`; });
+  c.addEventListener("pointerleave",()=>{ c.classList.remove("lift"); c.style.transform=""; });
+});
+</script>
+</body>
+</html>
